@@ -1,0 +1,248 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block title %}Contact • Supplyhive{% endblock %}
+
+{% block extra_css %}
+<style>
+  :root{
+    --panel:#cfe1ff;       /* light blue panel */
+    --tile:#0d6efd;        /* bright blue tiles */
+    --ink:#111;
+    --muted:#666;
+    --radius:14px;
+  }
+  body{ background:#ffffff; }
+
+  .page-wrap{ width:min(1100px, 96%); margin:20px auto 64px; }
+
+  /* hero image (rounded, exact look) */
+  .hero{
+    width:100%;
+    height:390px;                 /* adjust if you want taller */
+    border-radius:12px;
+    object-fit:cover;
+    display:block;
+    box-shadow:0 8px 24px rgba(0,0,0,.12);
+  }
+
+  /* tagline under image */
+  .tagline{
+    text-align:center;
+    font-size:39px;
+    font-weight:600;
+    color:var(--ink);
+    margin:29px 0 50px;
+    letter-spacing:.1px;
+  }
+  .tagline::before{ content:"“"; } .tagline::after{ content:"”"; }
+
+  /* contact details panel */
+  .contact-panel{
+    background:var(--panel);
+    border:1px solid #b9cffd;
+    border-radius:var(--radius);
+    padding:18px 16px 20px;
+    box-shadow:0 10px 26px rgba(0,0,0,.08);
+    margin-bottom:24px;
+  }
+  .panel-title{
+    text-align:center; font-weight:700; color:var(--ink); margin-bottom:30px;font-size: 30px;
+  }
+  .tile-row{ display:grid; grid-template-columns: repeat(3, 1fr); gap:18px; }
+  .tile{
+    background:var(--tile);
+    color:#fff;
+    border-radius:16px;
+    padding:22px 20px;
+    text-align:center;
+    box-shadow:0 10px 22px rgba(13,110,253,.35);
+    transform:translateY(0);
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .tile:hover{ transform:translateY(-4px); box-shadow:0 18px 28px rgba(13,110,253,.35); }
+  .tile i{ font-size:32px; display:inline-block; margin-bottom:8px;color:black; }
+  .tile h6{ font-weight:700; margin:2px 0 6px;color:black;font-size: 20px; }
+  .tile p{ margin:0; line-height:1.25; color:black; font-size: 18px;}
+
+  /* full-width map image */
+  .map{
+    width:100%; height:390px;
+    border-radius:12px; object-fit:cover;
+    box-shadow:0 8px 24px rgba(0,0,0,.12);
+    margin:8px 0 26px;
+  }
+
+  /* write-us card */
+  .write-card{
+    background:#fff;
+    border:1px solid #d9d9d9;
+    border-radius:var(--radius);
+    box-shadow:0 10px 26px rgba(0,0,0,.08);
+    padding:18px 16px 22px;
+  }
+  .write-title{
+    text-align:center; font-weight:700; margin:4px 0 15px;font-size: 30px;
+  }
+  .write-sub{ text-align:center; color:var(--ink); font-weight:600; margin-bottom:15px;font-size: 20px; }
+  .write-desc{ text-align:center; color:var(--muted); margin-bottom:30px;font-size: 20px; }
+
+  /* form layout (2x2 like screenshot) */
+  .grid-2{ display:grid; grid-template-columns:0.5fr 0.5fr; gap:16px;width:60%;margin:auto; }
+  .field label{ display:block; font-weight:600; margin:4px 0 6px; color:var(--ink); }
+  .pill{
+    width:80%; height:40px;
+    background:#78A9EE;
+    border:1.5px solid #5b8fda;
+    border-radius:18px;
+    color:#0b2447;
+    padding:10px 14px;
+    font-size:14.5px;
+    outline:none;
+    margin: auto;
+  }
+  .pill::placeholder{ color:#274060; opacity:.85; }
+  .btn-send{
+    display:block; margin:10px auto 0;
+    background:#0d6efd; color:#fff; border:0;
+    border-radius:18px; padding:10px 20px; font-weight:700;
+    box-shadow:0 10px 24px rgba(13,110,253,.25);
+    margin-top: 40px;
+    cursor:pointer;
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .btn-send:hover{ transform:translateY(-1px); box-shadow:0 14px 28px rgba(13,110,253,.3); }
+
+  /* Reveal-on-scroll (no AOS) */
+  .reveal{ opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease; }
+  .reveal.visible{ opacity:1; transform:none; }
+  @media (max-width:768px){
+    .tile-row{ grid-template-columns: 1fr; }
+    .grid-2{ grid-template-columns:1fr; }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="page-wrap">
+  <!-- 1) Hero image -->
+  <img class="hero reveal"
+       src="{{ page.hero_image.url|default:'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=1500&auto=format&fit=crop' }}"
+       alt="Contact hero">
+
+  <!-- 2) Tagline -->
+  <p class="tagline reveal">{{ page.tagline|default:"Your Perfect Stationery Partner Is Just a Message Away." }}</p>
+
+  <!-- 3) Contact details panel -->
+  <section class="contact-panel reveal">
+    <div class="panel-title">Contact Details</div>
+    <div class="tile-row">
+      <!-- Location -->
+      {% with addr=page.address|default:"78 Beechwood Ave., Sarasota, FL 34231" %}
+      <a class="tile text-decoration-none" href="https://www.google.com/maps/search/?api=1&query={{ addr|urlencode }}" target="_blank" rel="noopener">
+        <i class="bi bi-geo-alt"></i>
+        <h6>Location</h6>
+        <p style="white-space:pre-line">{{ addr }}</p>
+      </a>
+      {% endwith %}
+
+      <!-- Email -->
+      <a class="tile text-decoration-none" href="mailto:{{ page.email|default:'example@gmail.com' }}">
+        <i class="bi bi-envelope"></i>
+        <h6>E-mail</h6>
+        <p>{{ page.email|default:"example@gmail.com" }}</p>
+        <p>debra.holt@example.com</p>
+      </a>
+
+      <!-- Phone -->
+      <a class="tile text-decoration-none" href="tel:{{ page.phone_primary|default:'019457896332' }}">
+        <i class="bi bi-telephone"></i>
+        <h6>Contact</h6>
+        <p>{{ page.phone_primary|default:"019457896332" }}</p>
+        {% if page.phone_secondary %}
+          <p>{{ page.phone_secondary }}</p>
+        {% else %}
+          <p>016457896333</p>
+        {% endif %}
+      </a>
+    </div>
+  </section>
+
+  <!-- 4) Map image -->
+  <img class="map reveal"
+       src="{{ page.map_image.url|default:'https://images.unsplash.com/photo-1502920917128-1aa500764ce7?q=80&w=1500&auto=format&fit=crop' }}"
+       alt="Map">
+
+  <!-- 5) Write Us card -->
+  <section class="write-card reveal">
+    <div class="write-title">Have a List? We’ve Got the Stationery—Contact Us Now!</div>
+    <div class="write-sub">Write Us</div>
+    <div class="write-desc">
+      We are always happy to be of service to you. Be sure to listen to the prompt to help direct you to the right person.
+    </div>
+
+    <form id="contactForm" method="post" novalidate>
+      {% csrf_token %}
+      <div class="grid-2">
+        <div class="field">
+          <label>Name</label>
+          <input id="name" name="name" class="pill" type="text" placeholder="Enter your Name" required>
+        </div>
+        <div class="field">
+          <label>Email</label>
+          <input id="email" name="email" class="pill" type="email" placeholder="Enter Email ID" required>
+        </div>
+        <div class="field">
+          <label>Phone Number</label>
+          <input id="phone" name="phone" class="pill" type="tel" inputmode="numeric" pattern="[0-9]{10}" placeholder="Enter your number" required>
+        </div>
+        <div class="field">
+          <label>Message</label>
+          <input id="message" name="message" class="pill" type="text" placeholder="Enter Message" required>
+        </div>
+      </div>
+
+      <button class="btn-send" type="submit">Send Message</button>
+    </form>
+  </section>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  // ===== Scroll reveal (no AOS) =====
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // ===== Client-side validation =====
+  const nameRe  = /^[A-Za-z ]+$/;
+  const phoneRe = /^[0-9]{10}$/;
+  const emailRe = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+
+  const f = document.getElementById('contactForm');
+  const name = document.getElementById('name');
+  const email = document.getElementById('email');
+  const phone = document.getElementById('phone');
+  const message = document.getElementById('message');
+
+  name.addEventListener('input', () => name.value = name.value.replace(/[^A-Za-z ]/g, ''));
+  phone.addEventListener('input', () => phone.value = phone.value.replace(/[^0-9]/g, '').slice(0,10));
+
+  f.addEventListener('submit', (e) => {
+    let ok = true, errs = [];
+    if (!nameRe.test(name.value.trim())) { ok=false; errs.push("Name: letters & spaces only"); }
+    if (!emailRe.test(email.value.trim())) { ok=false; errs.push("Enter a valid email"); }
+    if (!phoneRe.test(phone.value.trim())) { ok=false; errs.push("Phone must be 10 digits"); }
+    if (!message.value.trim()) { ok=false; errs.push("Message cannot be empty"); }
+    if (!ok) {
+      e.preventDefault();
+      alert(errs.join("\n"));
+      return;
+    }
+    // Optional UI feedback while the request posts to server
+    e.target.querySelector('.btn-send').disabled = true;
+  });
+</script>
+{% endblock %}

@@ -1,0 +1,236 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block title %}About • Supplyhive{% endblock %}
+
+{% block extra_css %}
+<style>
+  :root{
+    --page-bg:#dfe8ff;       /* same soft blue as your mock */
+    --ink:#0f0f0f;
+    --muted:#525252;
+    --radius:14px;
+  }
+ 
+
+  .about-wrap{ width:min(1080px, 94%); margin:18px auto 70px; }
+
+  /* ===== hero image ===== */
+  .hero{
+    width:100%;
+    height:400px;                 /* tuned to the screenshot proportions */
+    border-radius:16px;
+    object-fit:cover;
+    display:block;
+    box-shadow:0 10px 26px rgba(0,0,0,.18);
+    margin-bottom: 40px;
+  }
+
+  /* tagline */
+  .tagline{
+    text-align:center;
+    margin:40px 0 60px;
+    font-size:38px;               /* visually matches “Smart Supplies...” */
+    font-weight:600;
+    color:#111;
+    letter-spacing:.2px;
+  }
+  .tagline::before{content:"“";}
+  .tagline::after{content:"”";}
+
+  /* intro paragraph */
+  .intro{
+    width:min(880px, 96%);
+    margin:0 auto 60px;
+    text-align:center;
+    font-size:25px;
+    line-height:1.6;
+    color:#1a1a1a;
+  }
+
+  /* three feature images row */
+  .feat-row{
+    display:grid; grid-template-columns: repeat(3, 1fr); gap:30px;
+    margin:10px 0 70px;
+  }
+  .feat{
+    height:260px;
+    border-radius:16px;
+    object-fit:cover;
+    width:100%;
+    box-shadow:0 10px 24px rgba(0,0,0,.12);
+    transform:translateY(0);
+    transition:transform .25s ease, box-shadow .25s ease, filter .25s ease;
+  }
+  .feat:hover{ transform:translateY(-6px); box-shadow:0 18px 34px rgba(0,0,0,.18); filter:saturate(1.05); }
+
+  /* section heading left */
+  .sec-title{
+    font-size:28px;               /* small bold section label */
+    letter-spacing:.8px;
+    font-weight:700;
+    color:#111;
+    margin:50px 0 30px;
+  }
+  .sec-text{
+    max-width:1000px;
+    font-size:22px;
+    color:#0f0f0f;
+    line-height:1.55;
+    margin-bottom:70px;
+  }
+
+  /* two wide images side-by-side (pen/pencil & bags) */
+  .two-col{
+    display:grid; grid-template-columns: 1fr 1fr; gap:28px;
+    align-items:center;
+    margin-bottom:30px;
+  }
+  .wide-img{
+    width:100%; height:420px;
+    object-fit:cover; border-radius:12px;
+    
+    transition:transform .35s ease, box-shadow .35s ease;
+  }
+   .wide-img1{
+    width:100%; height:620px;
+    object-fit:cover; border-radius:12px;
+   margin-bottom: 80px;
+    transition:transform .35s ease, box-shadow .35s ease;
+  }
+
+  .wide-img:hover{ transform:translateY(-4px) rotate(.3deg); box-shadow:0 18px 34px rgba(0,0,0,.18); }
+
+  /* All Stationery masonry: 1 large left + 2 stacked right */
+  .masonry{
+    display:grid; grid-template-columns: 1.2fr .8fr; gap:36px; margin-bottom:38px;
+  }
+  .mason-left{
+    height:680px; object-fit:cover; border-radius:14px; width:100%;
+   
+  }
+  .mason-right{ display:grid; grid-template-rows: 1fr 1fr; gap:24px; }
+  .mason-right img{
+    height:350px; object-fit:cover; border-radius:14px; width:100%;
+    
+  }
+
+  /* Team */
+  .team-title{ text-align:center; font-weight:700; margin:6px 0 50px;font-size: 30px; }
+  .team-desc{ text-align:center; color:#222; max-width:820px; margin:0 auto 50px; font-size:20px; }
+  .team-row{
+    display:grid; grid-template-columns: repeat(3, 1fr); gap:24px;
+  }
+  .card{
+  padding:10px 10px 16px;
+      /* bottom-right “hard” shadow look */
+    transform:translateY(0);
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .card:hover{ transform:translateY(-4px); box-shadow: 10px 12px 0 rgba(0,0,0,.14); }
+  .card img{
+    width:100%; height:250px; object-fit:cover; border-radius:12px;
+    box-shadow: 6px 6px 0 rgba(0,0,0,.12);
+    margin-bottom:10px;
+  }
+  .card h5{ margin:40px auto 0; font-size:22px; font-weight:700;text-align: center; }
+  .card p{ margin:10px 0 0; font-size:19px; color:#444;text-align: center; }
+
+  /* ===== reveal-on-scroll (no AOS) ===== */
+  .reveal{ opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease; }
+  .reveal.visible{ opacity:1; transform:none; }
+
+  @media (max-width: 900px){
+    .feat-row, .two-col, .team-row { grid-template-columns:1fr; }
+    .masonry{ grid-template-columns:1fr; }
+    .mason-left{ height:220px; }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="about-wrap">
+  <!-- hero -->
+  <img class="hero reveal"
+       src="{{ page.hero_image.url|default:'https://images.unsplash.com/photo-1512496015851-a90fb38ba796?q=80&w=1700&auto=format&fit=crop' }}"
+       alt="About hero">
+
+  <!-- tagline -->
+  <h2 class="tagline reveal">{{ page.tagline|default:"Smart Supplies for Bright Futures." }}</h2>
+
+  <!-- intro paragraph -->
+  <p class="intro reveal">
+    {{ page.intro_text|default:"We provide quality stationery and school supplies to support learning, creativity, and organization. From classrooms to home desks, we're here to help students and educators stay prepared and inspired." }}
+  </p>
+
+  <!-- three features -->
+  <div class="feat-row reveal">
+    <img class="feat" src="{{ page.feat_img_1.url|default:'https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=1200&auto=format&fit=crop' }}" alt="Feature 1">
+    <img class="feat" src="{{ page.feat_img_2.url|default:'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop' }}" alt="Feature 2">
+    <img class="feat" src="{{ page.feat_img_3.url|default:'https://images.unsplash.com/photo-1496180727794-817822f65950?q=80&w=1200&auto=format&fit=crop' }}" alt="Feature 3">
+  </div>
+
+  <!-- Pen & Pencil -->
+  <div class="reveal">
+    <div class="sec-title">{{ page.pp_heading|default:"PEN & PENCIL" }}</div>
+    <p class="sec-text">{{ page.pp_text }}</p>
+  </div>
+  <div class="two-col reveal">
+    <img class="wide-img" src="{{ page.pp_img_pen.url|default:'https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?q=80&w=1400&auto=format&fit=crop' }}" alt="Pens">
+    <img class="wide-img" src="{{ page.pp_img_pencil.url|default:'https://images.unsplash.com/photo-1505751172876-fa1923c5c528?q=80&w=1400&auto=format&fit=crop' }}" alt="Pencils">
+  </div>
+
+  <!-- Bags -->
+  <div class="reveal">
+    <div class="sec-title">{{ page.bags_heading|default:"BAGS" }}</div>
+  </div>
+  <div class="two-col reveal">
+    <img class="wide-img1" src="{{ page.bag_left_img.url|default:'https://images.unsplash.com/photo-1500043357865-c6b8827edf1d?q=80&w=1400&auto=format&fit=crop' }}" alt="Bag 1">
+    <img class="wide-img" src="{{ page.bag_right_img.url|default:'https://images.unsplash.com/photo-1520975922284-5cbf0c50b2ce?q=80&w=1400&auto=format&fit=crop' }}" alt="Bag 2">
+  </div>
+
+  <!-- All Stationery -->
+  <div class="reveal">
+    <div class="sec-title">{{ page.all_heading|default:"ALL STATIONERY" }}</div>
+    <p class="sec-text">{{ page.all_text }}</p>
+  </div>
+  <div class="masonry reveal">
+    <img class="mason-left" src="{{ page.all_left_img.url|default:'https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?q=80&w=1400&auto=format&fit=crop' }}" alt="Notebook">
+    <div class="mason-right">
+      <img src="{{ page.all_right_top_img.url|default:'https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1200&auto=format&fit=crop' }}" alt="Sticky Note">
+      <img src="{{ page.all_right_bot_img.url|default:'https://images.unsplash.com/photo-1491485880348-85d48a9e5312?q=80&w=1200&auto=format&fit=crop' }}" alt="Stapler">
+    </div>
+  </div>
+
+  <!-- Team -->
+  <h3 class="team-title reveal">The Team</h3>
+  <p class="team-desc reveal">
+    Our team is a dedicated group of professionals passionate about delivering quality stationery in bulk with efficiency and care.
+    With expertise in sourcing, logistics, and customer service, we ensure every order meets the highest standards.
+  </p>
+
+  <div class="team-row reveal">
+    {% for m in members %}
+      <div class="card">
+        <img src="{{ m.photo.url }}" alt="{{ m.name }}">
+        <h5>{{ m.name }}</h5>
+        <p>{{ m.role }}</p>
+      </div>
+    {% empty %}
+      <div class="card"><img src="https://picsum.photos/400/300?1" alt=""><h5>Seth Rollins</h5><p>Shop Owner</p></div>
+      <div class="card"><img src="https://picsum.photos/400/300?2" alt=""><h5>Seth Rollins</h5><p>Manager</p></div>
+      <div class="card"><img src="https://picsum.photos/400/300?3" alt=""><h5>Seth Rollins</h5><p>Shop Keeper</p></div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  // Minimal reveal-on-scroll (no AOS)
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, {threshold: .15});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+{% endblock %}

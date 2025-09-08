@@ -1,0 +1,182 @@
+{% extends "core/base.html" %}
+{% block title %}Register • Supplyhive{% endblock %}
+
+{% block content %}
+<style>
+    body {
+        background: #dfe8ff;
+    }
+
+    .auth-wrap {
+        width: 90%;
+        margin: 24px auto 60px;
+    }
+
+    .auth-hero {
+        width: 90%;
+        height: 308px;
+        border-radius: 10px;
+        object-fit: cover;
+        display: block;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, .10);
+        background: #eee;
+    }
+
+    .tagline {
+        margin: 14px 0 18px;
+        text-align: center;
+        font-size: 18px;
+        font-weight: 500;
+        color: #111;
+    }
+
+    .tagline::before {
+        content: "“";
+    }
+
+    .tagline::after {
+        content: "”";
+    }
+
+    .auth-card {
+        width: 50%;
+        margin: 0 auto;
+        background: #fff;
+        border: 1px solid #d9d9d9;
+        border-radius: 10px;
+        padding: 12px 14px 16px;
+        box-shadow: 0 8px 22px rgba(0, 0, 0, .08);
+    }
+
+    .auth-title {
+        text-align: center;
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .auth-label {
+        display: block;
+        font-weight: 600;
+        font-size: 14px;
+        color: #111;
+        margin: 6px 0 6px;
+    }
+        .auth-labels {
+        display: block;
+        font-weight: 600;
+        font-size: 14px;
+        color: #111;
+        margin: auto;
+        margin-left: 20%;
+        margin-bottom: 10px;
+    }
+
+    /* small blue pills (side-by-side) */
+    .row-2 {
+        display: flex;
+        gap: 60px;
+        margin-bottom: 30px;
+        justify-content: center;
+    }
+
+    .pill-mini {
+        width: 148px;
+        height: 38px;
+        background: #78A9EE;
+        border: 1.5px solid #5b8fda;
+        border-radius: 18px;
+        color: #0b2447;
+        font-size: 14.5px;
+        padding: 8px 12px;
+        outline: none;
+    }
+
+    .pill-mini::placeholder {
+        color: #274060;
+        opacity: .85;
+    }
+
+    /* full-width pill for password (fits inside 320px card with 14px side padding) */
+    .pill-full {
+        width: 350px;
+        height: 36px;
+        background: #78A9EE;
+        border: 1.5px solid #5b8fda;
+        border-radius: 18px;
+        color: #0b2447;
+        font-size: 14.5px;
+        padding: 8px 12px;
+        outline: none;
+        display: block;
+        margin: auto;
+    }
+
+    .pill-full::placeholder {
+        color: #274060;
+        opacity: .85;
+    }
+
+    .btn-submit {
+        width: 120px;
+        height: 36px;
+        display: block;
+        margin: 8px auto 0;
+        background: #0d6efd;
+        color: #fff;
+        border: 0;
+        border-radius: 18px;
+        font-weight: 700;
+        box-shadow: 0 10px 24px rgba(13, 110, 253, .25);
+    }
+</style>
+
+<div class="auth-wrap">
+    <!-- image -->
+    <img class="auth-hero"
+        src="https://images.unsplash.com/photo-1604881991720-f91add269bed?q=80&w=1600&auto=format&fit=crop"
+        alt="Stationery" />
+
+    <!-- tagline -->
+    <p class="tagline">Your Perfect Stationery Partner Is Just a Message Away.</p>
+
+    <!-- card -->
+    <div class="auth-card">
+        <div class="auth-title">Signin</div>
+
+        <form method="post" novalidate>
+            {% csrf_token %}
+
+            <!-- row 1 -->
+            <div class="row-2">
+                <div>
+                    <label class="auth-label">Your Name</label>
+                    <input class="pill-mini" type="text" name="username" placeholder="Your Name" required>
+                </div>
+                <div>
+                    <label class="auth-label">Email ID</label>
+                    <input class="pill-mini" type="email" name="email" placeholder="Email ID">
+                </div>
+            </div>
+
+            <!-- row 2 -->
+            <div class="row-2">
+                <div>
+                    <label class="auth-label">Phone Number</label>
+                    <input class="pill-mini" type="tel" name="phone" placeholder="Phone Number" pattern="[0-9]{10}">
+                </div>
+                <div>
+                    <label class="auth-label">OTP <span style="font-weight:500;color:#777">(optional)</span></label>
+                    <input class="pill-mini" type="text" name="otp" placeholder="OTP">
+                </div>
+            </div>
+
+            <!-- password (full width, as requested) -->
+            <label class="auth-labels">Password</label>
+            <input class="pill-full" type="password" name="password" placeholder="Password" required>
+
+            <button class="btn-submit" type="submit">Submit now</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

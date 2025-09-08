@@ -1,0 +1,191 @@
+{% extends "core/base.html" %}
+{% load static %}
+{% block title %}My Cart{% endblock %}
+
+{% block extra_css %}
+<style>
+  body {
+    background: #e6f0ff;
+  }
+
+  .cart-wrap {
+    max-width: 900px;
+    margin: 30px auto;
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  }
+
+  h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 24px;
+    font-weight: 700;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+  }
+
+  table th,
+  table td {
+    padding: 14px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+  }
+
+  table th {
+    background: #f8f9fa;
+    font-weight: 700;
+  }
+
+  .product-cell {
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .product-cell img {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    border-radius: 8px;
+  }
+
+  .product-info {
+    font-size: 14px;
+  }
+
+  .product-info strong {
+    display: block;
+    font-size: 15px;
+  }
+
+  .qty-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .qty-controls a {
+    background: #eee;
+    padding: 4px 8px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 16px;
+    color: #111;
+  }
+
+  .qty-controls span {
+    min-width: 30px;
+    display: inline-block;
+    text-align: center;
+    font-weight: 600;
+  }
+
+  .summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 20px 0;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .summary label {
+    margin-right: 8px;
+  }
+
+  .checkout-btn {
+    display: block;
+    margin: 20px auto 0;
+    background: #007bff;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+  }
+
+  .checkout-btn:hover {
+    background: #0056b3;
+  }
+
+  /* Decorative note image */
+  .note-img {
+    width: 240px;
+    height: 240px;
+    object-fit: contain;
+    float: right;
+    margin-top: -30px;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="cart-wrap">
+  <h2>My Cart</h2>
+
+  {% if cart %}
+  <table>
+    <tr>
+      <th>Product</th>
+      <th>Quantity</th>
+      <th>Unit Price</th>
+      <th>Total Price</th>
+      <th>Action</th>
+    </tr>
+    {% for item in cart %}
+    <tr>
+      <td class="product-cell">
+        <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}">
+        <div class="product-info">
+          <strong>{{ item.product.name }}</strong>
+          Rs. {{ item.product.price }}<br>
+          {% if item.product.bulk_offer %}
+          <small style="color:green;">{{ item.product.bulk_offer }}</small>
+          {% endif %}
+        </div>
+      </td>
+      <td>
+        <div class="qty-controls">
+          <a href="{% url 'update_cart' item.product.id 'dec' %}">−</a>
+          <span>{{ item.quantity }}</span>
+          <a href="{% url 'update_cart' item.product.id 'inc' %}">+</a>
+        </div>
+      </td>
+      <td>Rs.{{ item.product.price }}</td>
+      <td>Rs.{{ item.total_price }}</td>
+      <td><a href="{% url 'remove_from_cart' item.product.id %}">Remove</a></td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  <div class="summary">
+    <div>
+      <div><label>Subtotal</label> Rs.{{ cart.get_total_price }}</div>
+      <div><label>Total</label> Rs.{{ cart.get_total_price }}</div>
+      <a href="{% url 'payment' %}" class="checkout-btn">Proceed to Checkout</a>
+    </div>
+    <div>
+      <img src="\media\about\aboutyellow.PNG" class="note-img" alt="Note">
+    </div>
+  </div>
+
+
+
+
+
+  {% else %}
+  <p style="text-align:center;">Your cart is empty.</p>
+  {% endif %}
+</div>
+{% endblock %}

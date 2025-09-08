@@ -1,0 +1,168 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block title %}Order Tracking{% endblock %}
+
+{% block extra_css %}
+<style>
+  body { background:#f9f9f9; font-family: Arial, sans-serif; }
+
+  .order-container {
+    max-width: 900px;
+    margin: 30px auto;
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px 30px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+  }
+
+  .order-header {
+    margin-bottom: 20px;
+  }
+  .order-header h3 {
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .order-header p {
+    margin: 0;
+    font-size: 14px;
+    color: #444;
+  }
+
+  /* Timeline */
+  .timeline {
+    border-left: 3px solid #28a745;
+    margin: 20px 0;
+    padding-left: 20px;
+    position: relative;
+  }
+
+  .timeline-step {
+    margin-bottom: 20px;
+    position: relative;
+  }
+
+  .timeline-step::before {
+    content: "";
+    position: absolute;
+    left: -31px;
+    top: 2px;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #28a745;
+    border-radius: 50%;
+    background: #fff;
+  }
+
+  .timeline-step.completed::before {
+    background: #28a745;
+    color: #fff;
+    content: "✔";
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+  }
+
+  .timeline-step p {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 500;
+  }
+  .timeline-step small {
+    display: block;
+    color: #777;
+    margin-top: 2px;
+  }
+
+  /* Order Summary */
+  .order-box {
+    margin-top: 25px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 15px;
+  }
+
+  .order-box h4 {
+    font-size: 24px;
+    margin-bottom: 12px;
+  }
+
+  table { width:100%; border-collapse: collapse; }
+  th, td {
+    padding: 10px;
+    font-size: 24px;
+    text-align: left;
+  }
+  th { font-weight: bold; }
+
+  td:last-child, th:last-child {
+    text-align: right;
+  }
+
+  /* Animations */
+  .order-container {
+    animation: fadeInUp 0.8s ease;
+  }
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="order-container">
+  
+  <!-- Order Header -->
+  <div class="order-header">
+    <h3>Order ID: ODT{{ order.id }}</h3>
+    <p>Seller: Supplyhive</p>
+    <p>Total: Rs. {{ order.total_price }}</p>
+  </div>
+
+  <!-- Timeline -->
+  <div class="timeline">
+    <div class="timeline-step completed">
+      <p>Order Confirmed</p>
+      <small>{{ order.created_at|date:"M d" }}</small>
+    </div>
+    <div class="timeline-step completed">
+      <p>Shipped</p>
+    </div>
+    <div class="timeline-step">
+      <p>Out for Delivery</p>
+    </div>
+    <div class="timeline-step">
+      <p>Delivery by {{ order.created_at|date:"M d" }} + 5 days, 11 PM</p>
+    </div>
+  </div>
+
+  <!-- Order Summary -->
+  <div class="order-box">
+    <h4>Your Order</h4>
+    <table>
+      <thead>
+        <tr><th>Products</th><th>Subtotal</th></tr>
+      </thead>
+      <tbody>
+        {% for item in order.items.all %}
+        <tr>
+          <td>{{ item.product.name }} × {{ item.quantity }}</td>
+          <td>Rs.{{ item.price }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+      <tfoot>
+        <tr>
+          <th>Total</th>
+          <th>Rs.{{ order.total_price }}</th>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+
+</div>
+{% endblock %}

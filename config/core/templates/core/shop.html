@@ -1,0 +1,290 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block title %}Shop • Supplyhive{% endblock %}
+
+{% block extra_css %}
+<style>
+  body {
+    background: #fff;
+  }
+
+  .banner {
+    width: 100%;
+    height: 390px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 20px;
+  }
+
+  .tagline {
+    text-align: center;
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 28px;
+  }
+
+  .shop-grid {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 24px;
+  }
+
+  /* left sidebar */
+  /* Sidebar container */
+  .sidebar {
+    /* Bright blue background */
+    padding: 20px;
+    border-radius: 20px;
+    color: #fff;
+    width: 250px;
+    font-family: Arial, sans-serif;
+  }
+
+  /* Sidebar Headings */
+  .sidebar h4 {
+    font-size: 18px;
+    margin-bottom: 15px;
+    font-weight: 700;
+    color: #000;
+    /* Black heading text */
+  }
+
+  /* Sidebar category list */
+  .sidebar ul {
+    background: #007bff;
+    list-style: none;
+    padding: 20px;
+    margin: 20px auto;
+    border-radius: 20px;
+  }
+
+  .sidebar li {
+    margin-bottom: 12px;
+  }
+
+  .sidebar a {
+    text-decoration: none;
+    font-size: 22px;
+    color: #000;
+    /* Black links */
+    transition: 0.3s;
+  }
+
+  .sidebar a:first-child {
+    color: #fff;
+    /* White for first item (active) */
+  }
+
+  .sidebar a:hover {
+    text-decoration: underline;
+  }
+
+  /* Filter section */
+  .filter {
+    margin-top: 20px;
+    background: #007bff;
+    padding: 20px;
+    border-radius: 20px;
+  }
+
+  /* Filter heading */
+  .filter h4 {
+    font-size: 20px;
+    margin-bottom: 12px;
+    font-weight: 700;
+    color: #000;
+    /* Black heading */
+  }
+
+  /* Filter labels */
+  .filter label {
+    display: block;
+    font-size: 20px;
+    margin-bottom: 8px;
+    color: #000;
+    cursor: pointer;
+  }
+
+  /* Checkbox styling */
+  .filter input[type="radio"] {
+    accent-color: black;
+    /* Black checkmark */
+    margin-right: 6px;
+    transform: scale(1.1);
+  }
+
+  /* .sidebar h4 {
+    font-size: 16px;
+    margin-bottom: 10px;
+    font-weight: 700;
+  }
+
+  .sidebar ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .sidebar li {
+    margin-bottom: 8px;
+  }
+
+  .sidebar a {
+    text-decoration: none;
+    color: #111;
+    font-size: 14px;
+  }
+
+  .sidebar a:hover {
+    text-decoration: underline;
+  }
+
+  .filter {
+    margin-top: 20px;
+  }
+
+  .filter label {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 6px;
+  } */
+
+  /* right content */
+  
+  .content h3 {
+    font-size: 18px;
+    margin-bottom: 12px;
+    font-weight: 700;
+  }
+
+  .results {
+    font-size: 14px;
+    margin-bottom: 16px;
+  }
+
+  .products {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+
+  .product-card {
+    background: #7AABF5;
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, .08);
+    transition: .3s;
+
+  }
+
+  .product-card:hover {
+    transform: translateY(-4px);
+  }
+
+  .product-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    margin-bottom: 8px;
+    cursor: pointer;
+    border-radius: 30px;
+  }
+
+  .product-name {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .rating {
+    color: gold;
+    font-size: 29px;
+    margin-bottom: 6px;
+  }
+
+  .price {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .offer {
+    font-size: 19px;
+    color: #444;
+    margin-bottom: 8px;
+  }
+
+  .btn-cart {
+    padding: 6px 10px;
+    border: 0;
+    border-radius: 6px;
+    background: white;
+    color: black;
+    font-size: 13px;
+    cursor: pointer;
+    display: block;
+    text-decoration: none;
+    width: 50%;
+    margin: 10px auto 30px
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- <img src="{% static 'images/banner-'|add:category|add:'.jpg' %}" class="banner"> -->
+{% if banner %}
+<img src="{{ banner.banner.url }}" class="banner">
+{% else %}
+<img src="\media\about\about3.PNG" class="banner">
+{% endif %}
+
+<h2 class="tagline">"Where Ideas Begin – Shop Smart, Stay Sharp!"</h2>
+
+<div class="shop-grid">
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h4>Categories</h4>
+    <ul>
+      <li><a href="{% url 'shop' 'office' %}">Office Basics</a></li>
+      <li><a href="{% url 'shop' 'files' %}">Files & Folders</a></li>
+      <li><a href="{% url 'shop' 'paper' %}">Paper & Notebooks</a></li>
+      <li><a href="{% url 'shop' 'pens' %}">Pens & Writing</a></li>
+      <li><a href="{% url 'shop' 'school' %}">School Supplies</a></li>
+    </ul>
+
+    <div class="filter">
+      <h4>Filter by Price</h4>
+      <form method="get">
+        <label><input type="radio" name="price" value="50-100" onchange="this.form.submit()"> Rs. 50-100</label>
+        <label><input type="radio" name="price" value="100-200" onchange="this.form.submit()"> Rs. 100-200</label>
+        <label><input type="radio" name="price" value="200-300" onchange="this.form.submit()"> Rs. 200-300</label>
+        <label><input type="radio" name="price" value="300-500" onchange="this.form.submit()"> Rs. 300-500</label>
+      </form>
+    </div>
+  </div>
+
+  <!-- Content -->
+  <div class="content">
+    <h3>{{ category|title }}</h3>
+    <p class="results">Showing Result {{ count }}</p>
+
+    <div class="products">
+      {% for product in products %}
+      <div class="product-card">
+        <a href="{% url 'product_detail' product.slug %}">
+          <img src="{{ product.image.url }}" alt="{{ product.name }}">
+        </a>
+        <div class="product-name">{{ product.name }}</div>
+        <div class="rating">
+          {% for i in "12345" %}
+          {% if forloop.counter <= product.rating %}★{% else %}☆{% endif %} {% endfor %} </div>
+            <div class="price">Rs. {{ product.price }}</div>
+            {% if product.bulk_offer %}
+            <div class="offer">{{ product.bulk_offer }}</div>
+            {% endif %}
+            <a href="{% url 'add_to_cart' product.id %}" class="btn-cart">Add to Cart</a>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endblock %}

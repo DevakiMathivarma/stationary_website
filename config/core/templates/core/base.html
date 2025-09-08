@@ -1,0 +1,599 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" type="image/png" href="{% static 'core/img/logo.PNG' %}">
+  <title>{% block title %}Supplyhive{% endblock %}</title>
+
+  <!-- Bootstrap 5 + Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    .badge {
+      background: #dc3545;
+      color: #fff;
+      border-radius: 50%;
+      padding: 8px 8px;
+      font-size: 12px;
+      margin-left: 20px;
+      margin-top: -70px;
+      text-decoration: none;
+    }
+
+    :root {
+      --brand-blue: #0d6efd;
+      --pill-text: #fff;
+      --link: #111;
+      --link-active: #1976ff;
+    }
+
+    body {
+      background: #fff;
+    }
+
+    .topbar {
+      padding-block: 14px;
+      background: #fff;
+    }
+
+    .brand-wrap {
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 0 0 0 2px #eee inset;
+    }
+
+    .brand-name {
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: .2px;
+    }
+
+    .main-nav a {
+      color: var(--link);
+      font-weight: 500;
+      padding: 8px 12px;
+      text-decoration: none;
+      position: relative;
+      transition: color .2s;
+    }
+
+    .main-nav a:hover {
+      color: #000;
+    }
+
+    .main-nav a::after {
+      content: "";
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 4px;
+      height: 2px;
+      background: #000;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .25s;
+    }
+
+    .main-nav a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .main-nav .active,
+    .main-nav a[aria-current="page"] {
+      color: var(--link-active) !important;
+    }
+
+    .main-nav .active::after {
+      background: var(--link-active);
+      transform: scaleX(1);
+    }
+
+    .search-pill {
+      background: var(--brand-blue);
+      border-radius: 999px;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 320px;
+      box-shadow: 0 4px 14px rgba(13, 110, 253, .25);
+      transition: transform .18s, box-shadow .18s;
+    }
+
+    .search-pill:focus-within {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 22px rgba(13, 110, 253, .35);
+    }
+
+    .search-pill input {
+      background: transparent;
+      border: 0;
+      outline: 0;
+      color: var(--pill-text);
+      width: 100%;
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .search-pill input::placeholder {
+      color: rgba(255, 255, 255, .92);
+    }
+
+    .search-pill .bi-search {
+      font-size: 22px;
+      color: #fff;
+      opacity: .95;
+    }
+
+    .icon-btn {
+      position: relative;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      border: 1px solid #ddd;
+      background: #fff;
+      transition: transform .15s, box-shadow .15s;
+    }
+
+    .icon-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, .08);
+    }
+
+    .icon-btn i {
+      font-size: 20px;
+      color: #111;
+    }
+
+    .dropdown-menu {
+      border-radius: 14px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, .08);
+    }
+
+    .offcanvas {
+      width: 280px;
+      border-right: 0;
+    }
+/* Top company info (outside background) */
+.footer-company-bar {
+  text-align: left;
+  padding: 15px 0;
+  font-size: 20px;
+  color: #333;
+  background: #fff; /* outside footer background */
+  
+}
+.footer-company-bar span{
+  margin-left: 90px;
+  font-size: 20px;
+}
+.footer-company-bar img {
+  width:80px;
+  height:80px;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+/* Main footer */
+.footer-section {
+ background-color: white;
+  padding: 40px 0;
+  font-family: "Segoe UI", sans-serif;
+  animation: fadeInUp 1s ease-in-out;
+}
+
+.footer-title {
+  font-weight: bold;
+  margin-bottom: 12px;
+  font-size: 21px;
+  color: #222;
+}
+
+.footer-links {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-links li {
+  margin: 6px 0;
+}
+
+.footer-links a {
+color:#605f5f;
+  text-decoration: none;
+  transition: all 0.3s;
+  font-size: 23px;
+}
+
+.footer-links a:hover {
+  color: #007bff;
+  margin-left: 5px;
+}
+
+.social-icons a {
+  margin: 0 8px;
+  font-size: 22px;
+  color: #333;
+  transition: transform 0.3s, color 0.3s;
+ text-align: right;
+display:inline-block;
+
+}
+
+.social-icons a:hover {
+  color: #007bff;
+  transform: scale(1.2);
+}
+
+.download-text {
+  font-size: 25px;
+  margin-bottom: 10px;
+  color: #222;
+  margin-top: 20px;
+  font-weight:600 ;
+}
+
+.app-buttons .store-btn {
+  height: 50px;
+  margin: 0 10px;
+  transition: transform 0.3s ease;
+ 
+}
+.app-buttons .google,.apple{
+border: 1px solid black;
+padding: 20px;
+border-radius: 20px;
+text-decoration: none;
+color:black;
+font-size: 20px;
+}
+.app-buttons {
+  padding: 10px;
+}
+.button-text{
+  display:flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.app-buttons .store-btn:hover {
+  transform: scale(1.1);
+}
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .footer-section {
+        text-align: center;
+      }
+
+      .footer-links {
+        margin-bottom: 20px;
+      }
+    }
+
+    @media (max-width:480px) {
+      .brand-name {
+        font-size: 22px;
+      }
+
+      .search-pill {
+        min-width: unset;
+        width: 100%;
+        padding: 10px 14px;
+      }
+
+      .search-pill input {
+        font-size: 16px;
+        font-weight: 600;
+      }
+
+      .desktop-only {
+        display: none !important;
+      }
+
+      .mobile-only {
+        display: block !important;
+      }
+
+      .mobile-stack>.row+.row {
+        margin-top: 8px;
+      }
+    }
+
+    .mobile-only {
+      display: none;
+    }
+  </style>
+  {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+  <header class="topbar w-100">
+    <div class="container-fluid px-3 px-md-5">
+
+
+      <!-- ===== Desktop (md and up) ===== -->
+      <div class="d-none d-md-flex align-items-center justify-content-between">
+
+        <!-- Brand -->
+        <a href="{% url 'home' %}" class="d-flex align-items-center brand-wrap text-decoration-none">
+          <img class="brand-logo" src="{% static 'core/img/logo.png' %}" alt="Supplyhive">
+          <span class="brand-name text-dark">Supplyhive</span>
+        </a>
+
+        <!-- Main nav -->
+        <nav class="main-nav d-flex align-items-center gap-1">
+          <a href="{% url 'home' %}">Home</a>
+          <a href="{% url 'shop' %}" class="active">Shop</a>
+          <a href="{% url 'about' %}">About us</a>
+          <a href="{% url 'contact' %}">Contact</a>
+          {% if user.is_authenticated %}
+          <a href="{% url 'logout' %}">Logout</a>
+          {% else %}
+          <a href="{% url 'login' %}">Login</a>
+          <a href="{% url 'register' %}">Register</a>
+          {% endif %}
+        </nav>
+
+        <!-- Search + icons + user dropdown -->
+        <div class="d-flex align-items-center gap-3">
+
+          <form class="search-pill" role="search" method="get" action="{% url 'shop' %}">
+            <input name="q" type="search" placeholder="Search for Stationery" aria-label="Search">
+            <button class="btn p-0 border-0" type="submit" aria-label="Search"><i class="bi bi-search"></i></button>
+          </form>
+
+          <a href="{% url 'cart_detail' %}" class="icon-btn" title="Cart">
+            <i class="bi bi-cart2"></i><span class="badge"> {{ cart_count }}</span>
+          </a>
+
+
+          <!-- USER DROPDOWN -->
+          <div class="dropdown">
+            <button class="icon-btn dropdown-toggle" id="userMenu" data-bs-toggle="dropdown" aria-expanded="false"
+              aria-label="Account">
+              <i class="bi bi-person-circle"></i>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userMenu">
+              {% if user.is_authenticated %}
+              <li><a class="dropdown-item" href="{% url 'my_orders' %}"><i class="bi bi-bag-check me-2"></i>My
+                  Orders</a></li>
+              <li><a class="dropdown-item" href="{% url 'order_tracking' %}"><i class="bi bi-truck me-2"></i>Track
+                  Order</a></li>
+              <li>
+                <hr class="dropdown-divider">
+              </li>
+              <li><a class="dropdown-item" href="{% url 'logout' %}"><i
+                    class="bi bi-box-arrow-right me-2"></i>Logout</a></li>
+              {% else %}
+              <li><a class="dropdown-item" href="{% url 'login' %}"><i
+                    class="bi bi-box-arrow-in-right me-2"></i>Login</a></li>
+              <li><a class="dropdown-item" href="{% url 'register' %}"><i
+                    class="bi bi-person-plus me-2"></i>Register</a></li>
+              {% endif %}
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== Mobile (under md) ===== -->
+      <div class="mobile-only mobile-stack">
+        <!-- Row 1: logo + menu -->
+        <div class="row align-items-center">
+          <div class="col-8">
+            <a href="{% url 'home' %}" class="d-flex align-items-center brand-wrap text-decoration-none">
+              <img class="brand-logo" src="{% static 'core/img/logo.png' %}" alt="Supplyhive">
+              <span class="brand-name text-dark">Supplyhive</span>
+            </a>
+          </div>
+          <div class="col-4 text-end">
+            <button class="btn btn-outline-dark rounded-pill px-3" type="button" data-bs-toggle="offcanvas"
+              data-bs-target="#mobileMenu" aria-controls="mobileMenu">
+              <i class="bi bi-list" style="font-size:22px;"></i><span class="ms-1">Menu</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Row 2: search -->
+        <div class="row">
+          <div class="col-12">
+            <form class="search-pill w-100" role="search" method="get" action="{% url 'shop' %}">
+              <input name="q" type="search" placeholder="Search for Stationery" aria-label="Search">
+              <button class="btn p-0 border-0" type="submit" aria-label="Search"><i class="bi bi-search"></i></button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Row 3: cart + user dropdown (compact) -->
+        <div class="row">
+          <div class="col-12 d-flex justify-content-end gap-2 mt-1">
+
+            <a class="icon-btn" href="{% url 'my_orders' %}" title="Cart"><i class="bi bi-cart2"></i></a>
+
+            <div class="dropdown">
+              <button class="icon-btn dropdown-toggle" id="userMenuMobile" data-bs-toggle="dropdown"
+                aria-expanded="false" aria-label="Account">
+                <i class="bi bi-person-circle"></i>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userMenuMobile">
+                {% if user.is_authenticated %}
+                <li><a class="dropdown-item" href="{% url 'my_orders' %}"><i class="bi bi-bag-check me-2"></i>My
+                    Orders</a></li>
+                <li><a class="dropdown-item" href="{% url 'order_tracking' %}"><i class="bi bi-truck me-2"></i>Track
+                    Order</a></li>
+                <li>
+                  <hr class="dropdown-divider">
+                </li>
+                <li><a class="dropdown-item" href="{% url 'logout' %}"><i
+                      class="bi bi-box-arrow-right me-2"></i>Logout</a></li>
+                {% else %}
+                <li><a class="dropdown-item" href="{% url 'login' %}"><i
+                      class="bi bi-box-arrow-in-right me-2"></i>Login</a></li>
+                <li><a class="dropdown-item" href="{% url 'register' %}"><i
+                      class="bi bi-person-plus me-2"></i>Register</a></li>
+                {% endif %}
+              </ul>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </header>
+  {% if messages %}
+  <div class="container-fluid mt-3 px-3 px-md-4">
+    {% for message in messages %}
+    <div class="alert alert-{{ message.tags }} mb-2" role="alert">{{ message }}</div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+
+  <!-- Mobile offcanvas main navigation -->
+  <div class="offcanvas offcanvas-start" tabindex="-1" id="mobileMenu" aria-labelledby="mobileMenuLabel">
+    <div class="offcanvas-header">
+      <div class="d-flex align-items-center gap-2">
+        <img src="{% static 'core/img/logo.png' %}" alt="Supplyhive" style="width:36px;height:36px;border-radius:50%;">
+        <strong>Supplyhive</strong>
+      </div>
+      <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column gap-2">
+      <nav class="nav flex-column">
+        <a class="nav-link" href="{% url 'home' %}" data-bs-dismiss="offcanvas">Home</a>
+        <a class="nav-link text-primary fw-semibold" href="{% url 'shop' %}" data-bs-dismiss="offcanvas">Shop</a>
+        <a class="nav-link" href="{% url 'about' %}" data-bs-dismiss="offcanvas">About us</a>
+        <a class="nav-link" href="{% url 'contact' %}" data-bs-dismiss="offcanvas">Contact</a>
+        <hr class="my-2">
+        {% if user.is_authenticated %}
+        <a class="nav-link" href="{% url 'my_orders' %}" data-bs-dismiss="offcanvas"><i
+            class="bi bi-bag-check me-1"></i>My Orders</a>
+        <a class="nav-link" href="{% url 'order_tracking' %}" data-bs-dismiss="offcanvas"><i
+            class="bi bi-truck me-1"></i>Track Order</a>
+        <a class="nav-link" href="{% url 'logout' %}" data-bs-dismiss="offcanvas"><i
+            class="bi bi-box-arrow-right me-1"></i>Logout</a>
+        {% else %}
+        <a class="nav-link" href="{% url 'login' %}" data-bs-dismiss="offcanvas">Login</a>
+        <a class="nav-link" href="{% url 'register' %}" data-bs-dismiss="offcanvas">Register</a>
+        {% endif %}
+      </nav>
+    </div>
+  </div>
+
+  <main class="container py-4">
+    {% block content %}{% endblock %}
+  </main>
+{% load static %}
+<footer>
+  <!-- Company Info Outside Background -->
+  <div class="footer-company-bar text-left">
+    <p>
+      <img src="{% static 'core/img/logo.png' %}" alt="logo" width="24" />
+      <strong>Supplyhive</strong> <br />
+     <span>2025 Supplyhive Limited</span> 
+    </p>
+  </div>
+
+  <!-- Main Footer with background -->
+  <div class="footer-section">
+    <div class="container">
+      <div class="row">
+        <!-- Company -->
+        <div class="col-6 col-md-3">
+          <h6 class="footer-title">Company</h6>
+          <ul class="footer-links">
+            <li><a href="#">About us</a></li>
+            <li><a href="#">Supplyhive corporate</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Team</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div class="col-6 col-md-3">
+          <h6 class="footer-title">Contact us</h6>
+          <ul class="footer-links">
+            <li><a href="#">Help & Support</a></li>
+            <li><a href="#">Partner with us</a></li>
+            <li><a href="#">Ride with us</a></li>
+          </ul>
+        </div>
+
+        <!-- Available in -->
+        <div class="col-6 col-md-2">
+          <h6 class="footer-title">Available in</h6>
+          <ul class="footer-links">
+            <li><a href="#">Coimbatore</a></li>
+            <li><a href="#">Bengaluru</a></li>
+            <li><a href="#">Chennai</a></li>
+            <li><a href="#">Kolkata</a></li>
+          </ul>
+        </div>
+
+        <!-- Legal -->
+        <div class="col-6 col-md-2">
+          <h6 class="footer-title">Legal</h6>
+          <ul class="footer-links">
+            <li><a href="#">Terms & Conditions</a></li>
+            <li><a href="#">Cookie policy</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+          </ul>
+        </div>
+
+        <!-- Information -->
+        <div class="col-6 col-md-2">
+          <h6 class="footer-title">Information</h6>
+          <ul class="footer-links">
+            <li><a href="#">Location</a></li>
+            <li><a href="#">Email</a></li>
+            <li><a href="#">Social Media</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Social Icons -->
+      <div class="row mt-4">
+        <div class="col-12">
+          <div class="social-icons">
+            <a href="https://www.instagram.com"
+     target="_blank"><i class="bi bi-instagram"></i></a>
+            <a href="https://www.facebook.com"
+     target="_blank"><i class="bi bi-facebook"></i></a>
+            <a href="#"><i class="bi bi-whatsapp"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- App Buttons -->
+      <div class="button-text">
+        <div>
+        <p class="download-text">For better experience, download the app now</p>
+        </div>
+        <div class="app-buttons">
+          <a href="#" class="google"><img src="{% static 'core\img\google.png' %}" alt="Google Play" class="store-btn">Get in on google play</a>
+          <a href="#" class="apple"><img src="{% static 'core\img\apple.png' %}" alt="App Store" class="store-btn" >Download on App Store</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+
+</html>

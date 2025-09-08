@@ -1,0 +1,130 @@
+{% extends "core/base.html" %}
+{% block title %}Login • Supplyhive{% endblock %}
+
+{% block content %}
+<style>
+    body {
+        background: #dfe8ff;
+    }
+
+    .auth-wrap {
+        width: 90%;
+        margin: 24px auto 60px;
+    }
+
+    /* Top image on login too */
+    .auth-hero {
+        width: 90%;
+        height: 308px;
+        border-radius: 10px;
+        object-fit: cover;
+        display: block;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, .10);
+        background: #eee;
+    }
+
+    .tagline {
+        margin: 14px 0 18px;
+        text-align: center;
+        font-size: 18px;
+        font-weight: 500;
+        color: #111;
+    }
+
+    .login-card {
+        width: 50%;
+        margin: 0 auto;
+        background: #ffffff;
+        border: 1px solid #d9d9d9;
+        border-radius: 14px;
+        padding: 18px 16px 22px;
+        box-shadow: 0 8px 22px rgba(0, 0, 0, .08);
+    }
+
+    .title-main {
+        font-size: 32px;
+        font-weight: 800;
+        text-align: center;
+        color: #000;
+        margin: 0 0 2px;
+    }
+
+    .title-sub {
+        font-size: 26px;
+        text-align: center;
+        color: #ff2e2e;
+        /* bright red like screenshot */
+        margin-bottom: 12px;
+        cursor: pointer;
+        display: block;
+    }
+
+    .auth-label {
+        display: block;
+        font-weight: 600;
+        font-size: 18px;
+        color: #111;
+        margin: 8px 0 8px;
+    }
+
+    /* Big blue rounded input like screenshot */
+    .pill-big {
+        width: 100%;
+        height: 72px;
+        background: #78A9EE;
+        border: 2px solid #4d86c6;
+        border-radius: 24px;
+        color: #0b2447;
+        font-size: 20px;
+        padding: 16px 18px;
+        outline: none;
+    }
+
+    .pill-big::placeholder {
+        color: #274060;
+    }
+
+    /* Big blue button with black text */
+    .btn-big {
+        width: 220px;
+        height: 56px;
+        display: block;
+        margin: 18px auto 0;
+        background: #0d6efd;
+        color: #000;
+        border: 1.5px solid #000;
+        border-radius: 20px;
+        font-weight: 700;
+        font-size: 22px;
+    }
+</style>
+
+<div class="auth-wrap">
+    <!-- 1) Image -->
+    <img class="auth-hero"
+        src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=1600&auto=format&fit=crop"
+        alt="Login Stationery" />
+
+    <!-- 2) Tagline (same spacing as register) -->
+    <p class="tagline">Your Perfect Stationery Partner Is Just a Message Away.</p>
+
+    <!-- 3) Card content -->
+    <div class="login-card">
+        <div class="title-main">Signin</div>
+        <a href="{% url 'register' %}" class="title-sub" style="text-decoration:none;">Create an Account</a>
+
+
+        <form method="post" novalidate>
+            {% csrf_token %}
+
+            <label class="auth-label">User name</label>
+            <input class="pill-big" type="text" name="username" placeholder="User name" required>
+
+            <label class="auth-label">Password</label>
+            <input class="pill-big" type="password" name="password" placeholder="Password" required>
+
+            <button class="btn-big" type="submit">Submit now</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
